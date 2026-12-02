@@ -309,8 +309,13 @@ More tests can be added to this folder to test specific functionality, or new te
 ### Running tests
 
 1. Install [Docker](https://www.docker.com/get-started)
-2. Run `docker-compose up` from the command line
+2. Run `docker compose run --rm busted-tests` from the repository root
 3. Review the results in the terminal
+
+On ARM hosts, if Docker cannot find a compatible image, enable amd64 emulation
+and set `DOCKER_DEFAULT_PLATFORM=linux/amd64` for the command.
+
+The default run excludes tests tagged `builds`, as configured in [`.busted`](.busted).
 
 Please try to include tests for your new features in your pull request. Additionally, if your pr breaks a test that should be passing please update it accordingly.
 
